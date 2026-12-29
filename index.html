@@ -112,6 +112,7 @@ return;
 }
 
 message('Creating your account...');
+  alert('About to connect to Supabase');
 
 const {data,error}=await db.auth.signUp({
 email:email,
