@@ -99,6 +99,7 @@ async function register(){
 const name=document.getElementById('fullname').value.trim();
 const email=document.getElementById('email').value.trim();
 const password=document.getElementById('password').value;
+  alert('Name: '+name+' | Email: '+email);
 
 if(!name||!email||!password){
 message('Please complete all registration fields.');
