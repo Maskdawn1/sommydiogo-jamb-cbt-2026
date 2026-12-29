@@ -151,7 +151,7 @@ email:email,
 password:password
 });
 alert('Supabase request returned');
-  alert(error ? error.message : 'No error. Account request successful.');
+  alert(JSON.stringify({error:error, user:data.user, session:data.session}));
 if(error){
 message('Login error: '+error.message);
 return;
