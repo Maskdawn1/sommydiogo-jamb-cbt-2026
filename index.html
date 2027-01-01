@@ -132,24 +132,34 @@ message('Account created! Please check your email to confirm your registration, 
 }
 }
 
+
 async function login(){
-const email=document.getElementById('loginEmail').value.trim();
-const password=document.getElementById('loginPassword').value;
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
 
-if(!email||!password){
-message('Enter your email and password.');
-return;
-}
+  if(!email || !password){
+    message('Enter your email and password.');
+    return;
+  }
 
-message('Logging in...');
-const {data,error}=await db.auth.signInWithPassword({
-email:email,
-password:password
-});
-  alert(error ? 'ERROR: '+error.message : 'SUCCESS: '+(data.user ? 'User created' : 'No user returned'));
-if(error){
-message('Login error: '+error.message);
-return;
+  message('Please wait. Logging in...');
+
+  try {
+    const {data, error} = await db.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if(error){
+      message('Login failed: ' + error.message);
+      return;
+    }
+
+    await loadDashboard(data.user);
+
+  } catch(err) {
+    message('Error: ' + err.message);
+  }
 }
 
 await loadDashboard(data.user);
