@@ -165,27 +165,32 @@ async function login(){
 await loadDashboard(data.user);
 }
 
+
 async function loadDashboard(user){
-const {data,error}=await db
-.from('profiles')
-.select('full_name,role')
-.eq('id',user.id)
-.single();
+  const nameBox = document.getElementById('studentName');
+  const roleBox = document.getElementById('studentRole');
 
-if(error){
-message('Your account is logged in, but profile loading failed: '+error.message);
-return;
-}
+  nameBox.textContent = user.email;
+  roleBox.textContent = 'Account type: student';
 
-document.getElementById('auth').classList.add('hidden');
-document.getElementById('welcome').classList.add('hidden');
-document.getElementById('dashboard').classList.remove('hidden');
+  document.getElementById('auth').classList.add('hidden');
+  document.getElementById('welcome').classList.add('hidden');
+  document.getElementById('dashboard').classList.remove('hidden');
 
-document.getElementById('studentName').textContent=
-data.full_name||user.email;
+  const {data,error} = await db
+    .from('profiles')
+    .select('full_name,role')
+    .eq('id',user.id)
+    .maybeSingle();
 
-document.getElementById('studentRole').textContent=
-'Account type: '+data.role;
+  if(data){
+    nameBox.textContent = data.full_name || user.email;
+    roleBox.textContent = 'Account type: ' + (data.role || 'student');
+  }
+
+  if(error){
+    message('Dashboard opened. Profile details could not load: ' + error.message);
+  }
 }
 
 async function logout(){
