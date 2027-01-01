@@ -155,9 +155,7 @@ async function login(){
       return;
     }
 
-    await loadDashboard(data.user);
-
-  } catch(err) {
+    } catch(err) {
     message('Error: ' + err.message);
   }
 }
