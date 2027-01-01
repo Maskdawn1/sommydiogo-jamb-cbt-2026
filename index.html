@@ -5,23 +5,98 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SOMMYDIOGO GLOBAL JAMB APP</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f4f9;font-family:Arial;color:#172b45}
-header{background:#102d50;color:white;text-align:center;padding:25px 12px}
-header h1{color:#f5ca57;margin:0;font-size:24px}
-main{max-width:550px;margin:25px auto;padding:12px}
-.card{background:white;padding:22px;border-radius:14px;margin-bottom:18px;box-shadow:0 3px 12px #0001}
+
+body{
+  margin:0;
+  background:#f1f4f9;
+  font-family:Arial,sans-serif;
+  color:#172b45;
+}
+
+header{
+  background:#102d50;
+  color:white;
+  text-align:center;
+  padding:25px 12px;
+}
+
+header h1{
+  color:#f5ca57;
+  margin:0;
+  font-size:24px;
+}
+
+main{
+  max-width:550px;
+  margin:25px auto;
+  padding:12px;
+}
+
+.card{
+  background:white;
+  padding:22px;
+  border-radius:14px;
+  margin-bottom:18px;
+  box-shadow:0 3px 12px #0001;
+}
+
 h2{color:#102d50}
-input{width:100%;padding:14px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
-button{width:100%;padding:14px;background:#102d50;color:white;border:0;border-radius:8px;font-weight:bold;margin-top:10px}
-button.gold{background:#d5a52c;color:#102d50}
-.hidden{display:none}
-#status{padding:10px;border-radius:8px;font-size:14px;overflow-wrap:anywhere}
-footer{text-align:center;padding:20px;color:#777}
+
+input{
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  border:1px solid #ccc;
+  border-radius:8px;
+  font-size:16px;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  background:#102d50;
+  color:white;
+  border:0;
+  border-radius:8px;
+  font-weight:bold;
+  margin-top:10px;
+  cursor:pointer;
+}
+
+button.gold{
+  background:#d5a52c;
+  color:#102d50;
+}
+
+button:disabled{
+  opacity:0.6;
+  cursor:not-allowed;
+}
+
+.hidden{display:none!important}
+
+#status{
+  padding:12px;
+  border-radius:8px;
+  font-size:14px;
+  overflow-wrap:anywhere;
+  background:#e8eef7;
+  margin-bottom:15px;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  color:#777;
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -39,32 +114,50 @@ footer{text-align:center;padding:20px;color:#777}
 </div>
 
 <div class="card" id="auth">
+
 <h2>Student Registration</h2>
-<input id="fullname" placeholder="Full Name">
-<input id="email" type="email" placeholder="Email Address">
-<input id="password" type="password" placeholder="Create Password">
-<button onclick="register()">CREATE ACCOUNT</button>
+
+<input id="fullname" placeholder="Full Name" autocomplete="name">
+
+<input id="email" type="email" placeholder="Email Address" autocomplete="email">
+
+<input id="password" type="password" placeholder="Create Password" autocomplete="new-password">
+
+<button id="registerButton" onclick="register()">CREATE ACCOUNT</button>
 
 <hr style="margin:22px 0">
 
 <h2>Student Login</h2>
-<input id="loginEmail" type="email" placeholder="Email Address">
-<input id="loginPassword" type="password" placeholder="Password">
-<button class="gold" onclick="login()">LOGIN</button>
+
+<input id="loginEmail" type="email" placeholder="Email Address" autocomplete="username">
+
+<input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
+
+<button class="gold" id="loginButton" onclick="login()">LOGIN</button>
+
 </div>
 
 <div class="card hidden" id="dashboard">
+
 <h2>Student Dashboard</h2>
+
 <p>Welcome, <b id="studentName"></b></p>
+
 <p id="studentRole"></p>
+
 <p>Your JAMB practice account is ready.</p>
+
 <button onclick="logout()">LOGOUT</button>
+
 </div>
 
 <div class="card">
 <h2>Premium Subscription</h2>
+
 <h1 style="color:#bd8c20">₦1,200 / Year</h1>
+
 <p>365 days of premium JAMB CBT practice.</p>
+
 <p><b>Bank:</b> OPay</p>
 <p><b>Account Number:</b> 9165447799</p>
 <p><b>Account Name:</b> EZENWA SOMADINA MICHAEL</p>
@@ -74,66 +167,119 @@ footer{text-align:center;padding:20px;color:#777}
 
 </main>
 
-<footer>© 2026 SOMMYDIOGO GLOBAL JAMB APP</footer>
+<footer>© 2027 SOMMYDIOGO GLOBAL JAMB APP</footer>
 
 <script>
+
+// SUPABASE CONNECTION
+
 const SUPABASE_URL =
 'https://wuefexnlkapzhcnzmpln.supabase.co';
 
 const SUPABASE_KEY =
 'sb_publishable_XknxSm1sjC63zh6EsKSgNQ_QJlG-a-p';
 
-const db = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
-);
+let db = null;
+
+if(window.supabase){
+  db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+}else{
+  message('Connection library failed to load. Please refresh the page.');
+}
+
+
+// STATUS MESSAGE
 
 function message(text){
-const box=document.getElementById('status');
-box.textContent=text;
-box.classList.remove('hidden');
+  const box = document.getElementById('status');
+  box.textContent = text;
+  box.classList.remove('hidden');
 }
+
+
+// SHOW LOGIN PAGE
+
+function showAuth(){
+  document.getElementById('auth').classList.remove('hidden');
+  document.getElementById('welcome').classList.remove('hidden');
+  document.getElementById('dashboard').classList.add('hidden');
+}
+
+
+// REGISTRATION
 
 async function register(){
-const name=document.getElementById('fullname').value.trim();
-const email=document.getElementById('email').value.trim();
-const password=document.getElementById('password').value;
 
-if(!name||!email||!password){
-message('Please complete all registration fields.');
-return;
+  if(!db){
+    message('Supabase connection is not available.');
+    return;
+  }
+
+  const button = document.getElementById('registerButton');
+
+  const name = document.getElementById('fullname').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+
+  if(!name || !email || !password){
+    message('Please complete all registration fields.');
+    return;
+  }
+
+  if(password.length < 8){
+    message('Password must contain at least 8 characters.');
+    return;
+  }
+
+  button.disabled = true;
+  message('Creating your account...');
+
+  try{
+
+    const {data,error} = await db.auth.signUp({
+      email: email,
+      password: password,
+      options:{
+        data:{
+          full_name:name
+        }
+      }
+    });
+
+    if(error){
+      message('Registration error: ' + error.message);
+      return;
+    }
+
+    if(data.session && data.user){
+      message('Registration successful!');
+      await loadDashboard(data.user);
+    }else{
+      message('Account created. Please confirm your email if requested, then log in.');
+    }
+
+  }catch(err){
+    message('Registration error: ' + err.message);
+  }finally{
+    button.disabled = false;
+  }
 }
 
-if(password.length<8){
-message('Password must contain at least 8 characters.');
-return;
-}
 
-message('Creating your account...');
-
-const {data,error}=await db.auth.signUp({
-email:email,
-password:password,
-options:{
-data:{full_name:name}
-}
-});
-
-if(error){
-message('Registration error: '+error.message);
-return;
-}
-
-if(data.session){
-message('Registration successful! Welcome to SOMMYDIOGO GLOBAL JAMB APP.');
-await loadDashboard(data.session.user);
-}else{
-message('Account created! Please check your email to confirm your registration, then log in.');
-}
-}
-
+// LOGIN
 
 async function login(){
+
+  if(!db){
+    message('Supabase connection is not available.');
+    return;
+  }
+
+  const button = document.getElementById('loginButton');
+
   const email = document.getElementById('loginEmail').value.trim();
   const password = document.getElementById('loginPassword').value;
 
@@ -142,12 +288,14 @@ async function login(){
     return;
   }
 
+  button.disabled = true;
   message('Please wait. Logging in...');
 
-  try {
-    const {data, error} = await db.auth.signInWithPassword({
-      email,
-      password
+  try{
+
+    const {data,error} = await db.auth.signInWithPassword({
+      email:email,
+      password:password
     });
 
     if(error){
@@ -155,65 +303,124 @@ async function login(){
       return;
     }
 
-    } catch(err) {
-    message('Error: ' + err.message);
+    if(data.user){
+      await loadDashboard(data.user);
+    }else{
+      message('Login failed. Please try again.');
+    }
+
+  }catch(err){
+    message('Login error: ' + err.message);
+  }finally{
+    button.disabled = false;
   }
 }
 
-await loadDashboard(data.user);
-}
 
+// LOAD STUDENT DASHBOARD
 
 async function loadDashboard(user){
+
   const nameBox = document.getElementById('studentName');
   const roleBox = document.getElementById('studentRole');
 
-  nameBox.textContent = user.email;
+  nameBox.textContent = user.email || 'Student';
   roleBox.textContent = 'Account type: student';
 
   document.getElementById('auth').classList.add('hidden');
   document.getElementById('welcome').classList.add('hidden');
   document.getElementById('dashboard').classList.remove('hidden');
 
-  const {data,error} = await db
-    .from('profiles')
-    .select('full_name,role')
-    .eq('id',user.id)
-    .maybeSingle();
+  message('Dashboard opened successfully.');
 
-  if(data){
-    nameBox.textContent = data.full_name || user.email;
-    roleBox.textContent = 'Account type: ' + (data.role || 'student');
-  }
+  try{
 
-  if(error){
-    message('Dashboard opened. Profile details could not load: ' + error.message);
+    const {data,error} = await db
+      .from('profiles')
+      .select('full_name,role')
+      .eq('id',user.id)
+      .maybeSingle();
+
+    if(error){
+      message('Dashboard opened, but profile details could not load: ' + error.message);
+      return;
+    }
+
+    if(data){
+      nameBox.textContent = data.full_name || user.email;
+      roleBox.textContent = 'Account type: ' + (data.role || 'student');
+    }
+
+  }catch(err){
+    message('Profile loading error: ' + err.message);
   }
 }
+
+
+// LOGOUT
 
 async function logout(){
-const {error}=await db.auth.signOut();
 
-if(error){
-message(error.message);
-return;
+  if(!db){
+    message('Supabase connection is not available.');
+    return;
+  }
+
+  try{
+
+    const {error} = await db.auth.signOut();
+
+    if(error){
+      message('Logout error: ' + error.message);
+      return;
+    }
+
+    showAuth();
+    message('You have logged out successfully.');
+
+  }catch(err){
+    message('Logout error: ' + err.message);
+  }
 }
 
-document.getElementById('auth').classList.remove('hidden');
-document.getElementById('welcome').classList.remove('hidden');
-document.getElementById('dashboard').classList.add('hidden');
-message('You have logged out successfully.');
+
+// AUTHENTICATION SESSION
+
+if(db){
+
+  db.auth.onAuthStateChange((event,session)=>{
+
+    if(event === 'SIGNED_OUT'){
+      showAuth();
+    }
+
+  });
+
+  async function checkSession(){
+
+    try{
+
+      const {data,error} = await db.auth.getSession();
+
+      if(error){
+        message('Session error: ' + error.message);
+        return;
+      }
+
+      if(data.session && data.session.user){
+        await loadDashboard(data.session.user);
+      }
+
+    }catch(err){
+      message('Connection error: ' + err.message);
+    }
+  }
+
+  checkSession();
+
 }
 
-db.auth.onAuthStateChange((event,session)=>{
-if(session){
-loadDashboard(session.user);
-}else{
-document.getElementById('auth').classList.remove('hidden');
-document.getElementById('welcome').classList.remove('hidden');
-document.getElementById('dashboard').classList.add('hidden');
-}
-});
 </script>
+
 </body>
 </html>
