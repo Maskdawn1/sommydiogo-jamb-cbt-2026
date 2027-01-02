@@ -295,6 +295,45 @@ async function register(){
 }
 
 
+async function loadSubjects(){
+
+  const selects = [
+    document.getElementById('subject2'),
+    document.getElementById('subject3'),
+    document.getElementById('subject4')
+  ];
+
+  try{
+
+    const {data,error} = await db
+      .from('subjects')
+      .select('name')
+      .eq('is_active',true)
+      .order('name');
+
+    if(error){
+      message('Could not load subjects: ' + error.message);
+      return;
+    }
+
+    selects.forEach(select=>{
+      select.innerHTML = '<option value="">Select subject</option>';
+
+      data.forEach(subject=>{
+        if(subject.name !== 'English Language'){
+          const option = document.createElement('option');
+          option.value = subject.name;
+          option.textContent = subject.name;
+          select.appendChild(option);
+        }
+      });
+    });
+
+  }catch(err){
+    message('Subject loading error: ' + err.message);
+  }
+          }
+  
 // LOGIN
 
 async function login(){
