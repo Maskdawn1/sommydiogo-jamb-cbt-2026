@@ -423,6 +423,35 @@ async function loadDashboard(user){
 }
 
 
+function startSubjectSelection(){
+
+  const subject2 = document.getElementById('subject2').value;
+  const subject3 = document.getElementById('subject3').value;
+  const subject4 = document.getElementById('subject4').value;
+
+  if(!subject2 || !subject3 || !subject4){
+    message('Please select all three additional subjects.');
+    return;
+  }
+
+  const selected = [subject2, subject3, subject4];
+
+  if(new Set(selected).size !== 3){
+    message('You cannot select the same subject twice.');
+    return;
+  }
+
+  const subjects = [
+    'English Language',
+    subject2,
+    subject3,
+    subject4
+  ];
+
+  message('Subjects selected successfully: ' + subjects.join(', '));
+
+}
+
 // LOGOUT
 
 async function logout(){
